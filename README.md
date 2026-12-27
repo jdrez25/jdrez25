@@ -2,6 +2,8 @@
 
 I study computer science and cognitive science at Penn. I’m interested in how people learn and how much a measure of performance can tell us about what they’ve learned.
 
+[Research notes on word order, county health, mortality and therapist choice](https://github.com/jdrez25/jdrez25/blob/main/RESEARCH.md)
+
 ### [Can a learner find the word in the middle?](https://github.com/jdrez25/word-segmentation-optimization)
 
 Take *yellow toy wagon*. To pick out *toy*, a learner has to put a boundary on either side of it. The rule I studied in my linguistics paper can never do both, even if it knows every transition probability exactly.
