@@ -2,26 +2,26 @@
 
 ## Word order
 
-In *Word Order and the Limits of Statistical Segmentation*, I expected shuffling words to help a learner find where one word ends and the next begins. I had it backwards.
+In *Word Order and the Limits of Statistical Segmentation*, I thought shuffling words would help a learner find word boundaries. I had it backwards.
 
-Across 37,731 utterances from the CHILDES Brent and Caroline corpora, shuffling lowered boundary F1 by 2.13 percentage points in English and 2.78 in German. When I swapped only words with the same number of syllables, the losses fell to 1.05 and 0.29 points. That restriction also left more utterances unchanged.
+I shuffled words within 37,731 utterances from the CHILDES Brent and Caroline corpora. Boundary F1 fell by an average of 2.13 percentage points in English and 2.78 in German. Swapping only words of equal syllable length narrowed the losses to 1.05 and 0.29 points, but fewer utterances changed.
 
-The paper used 99 shuffles per language and condition. My [Python follow-up](https://github.com/jdrez25/word-segmentation-optimization/blob/main/METHODS.md#paper-and-python-analysis) used 999. In a separate test, I held the number of cuts per utterance fixed. Across both languages, the optimizer that allowed adjacent cuts found 951 more whole words than the one that required a gap between cuts. It found just nine more correct boundaries.
+I ran 99 shuffles per language and condition in the paper and 999 in [Python](https://github.com/jdrez25/word-segmentation-optimization/blob/main/METHODS.md#paper-and-python-analysis). Isolating *toy* in *yellow toy wagon* requires adjacent cuts. I gave two optimizers the same number of cuts per utterance. Across both languages, allowing adjacent cuts recovered 951 more whole words but only nine more correct boundaries in sample.
 
 ## County health
 
-A six-leaf tree beat linear regression on 561 counties in 11 held-out jurisdictions. The smallest leaf had 94 counties. Setting the minimum to 1, 30, 60 or 90 made no practical difference. Leaving Kentucky out of the score did. Linear regression won.
+A six-leaf tree beat linear regression on 561 counties in 11 held-out jurisdictions. Its smallest leaf held 94 counties whether I set the minimum to 1, 30, 60 or 90. The predictions barely changed. When I left Kentucky out of the score, linear regression won. I hadn’t refit either model.
 
-I then held out each state and D.C. in turn. Giving each of the 2,715 counties equal weight, linear regression had a mean absolute error of 2.190 percentage points of the poor-health rate, against 2.367 for the tree. My [omission test](https://github.com/jdrez25/state-holdout) found that reversing that ranking took at least six jurisdictions.
+I held out each state and D.C. in turn. Across 2,715 equally weighted counties, mean absolute error for poor-health rates was 2.190 percentage points for linear regression and 2.367 for the tree. I [had to omit at least six jurisdictions](https://github.com/jdrez25/state-holdout) from scoring to put the tree ahead.
 
 ## Mortality
 
-From 1999 to 2020, the ratio of men’s to women’s age-adjusted alcohol-induced death rates fell 29% in the U.S. The gap grew from 8.30 to 11.72 deaths per 100,000. Women’s rates rose faster in percentage terms. Men’s rates rose more in deaths per 100,000.
+From 1999 to 2020, the U.S. male-to-female ratio of age-adjusted alcohol-induced death rates fell 29%. The gap grew from 8.30 to 11.72 deaths per 100,000. Women’s rates rose faster in percentage terms. Men’s rose more in absolute terms.
 
-I used the more precise CDC WONDER rates in the report. The [rounding analysis](https://github.com/jdrez25/mortality-gaps) asks which comparisons survive when the rates are available to only one decimal place.
+I used the more precise CDC WONDER rates in my report. With [rates rounded to one decimal place](https://github.com/jdrez25/mortality-gaps), 160 year pairs showed both changes. Only 125 held for every set of rates consistent with the printed figures.
 
 ## Therapist choice
 
-Three records of a survey disagreed about four therapist profiles. I held 80 choices fixed and refit the model for each version. The coefficient for 30 versus 60 minutes changed sign. The in-person coefficient stayed positive across all three versions.
+Three survey records disagreed on four profiles. I refit conditional logit models to the same 80 choices. At the default penalty of 1, the coefficient for 30 versus 60 minutes changed sign across versions. The in-person coefficient stayed positive.
 
-A [closer look at the four profiles](https://github.com/jdrez25/choice-audit) traced 46% of the drop in that coefficient between two versions to a video appointment. The appointment stayed on video. Its age and duration labels changed.
+A [video appointment](https://github.com/jdrez25/choice-audit) accounted for 46% of that coefficient’s drop from the final table to the suggested design, averaged across 24 edit orders. Only its age and duration labels changed. At a penalty of 0.1, the in-person coefficient turned negative under the suggested design.
