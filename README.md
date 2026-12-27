@@ -1,6 +1,6 @@
 # Jack Dresner
 
-I study computer science and cognitive science at Penn. I’m interested in how people learn and how much a measure of performance can tell us about what they’ve learned.
+I am a Student @ Penn. I’m interested in how people learn and how much a measure of performance can tell us about what they’ve learned.
 
 [Research notes on word order, county health, mortality and therapist choice](https://github.com/jdrez25/jdrez25/blob/main/RESEARCH.md)
 
